@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AURA — Fashion Redefined</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #1a1208;
+    --cream: #faf6ef;
+    --warm: #f0e8d5;
+    --gold: #c9a84c;
+    --gold-dark: #9a7530;
+    --blush: #e8cfc4;
+    --sage: #8a9e8a;
+    --charcoal: #3a3630;
+    --muted: #8a8070;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--cream); border-bottom: 1px solid var(--warm); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 64px; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; letter-spacing: 0.15em; color: var(--ink); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted); transition: color 0.2s; text-transform: uppercase; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-actions { display: flex; gap: 1rem; align-items: center; }
+  .nav-btn { background: none; border: none; cursor: pointer; font-size: 1.2rem; color: var(--muted); position: relative; }
+  .cart-badge { position: absolute; top: -4px; right: -4px; background: var(--gold); color: white; border-radius: 50%; width: 16px; height: 16px; font-size: 9px; display: flex; align-items: center; justify-content: center; font-family: 'DM Sans'; font-weight: 500; }
+  .mood-toggle-btn { background: var(--gold); color: white; border: none; border-radius: 999px; padding: 6px 16px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: background 0.2s; }
+  .mood-toggle-btn:hover { background: var(--gold-dark); }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 88vh; }
+  .hero-left { background: var(--ink); display: flex; flex-direction: column; justify-content: flex-end; padding: 4rem; position: relative; overflow: hidden; }
+  .hero-left::before { content: ''; position: absolute; top: -80px; left: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(201,168,76,0.08); }
+  .hero-left::after { content: ''; position: absolute; bottom: 40px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(201,168,76,0.06); }
+  .hero-tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-dark); padding: 4px 12px; border-radius: 999px; margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); color: var(--cream); line-height: 1.1; margin-bottom: 1.5rem; }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-sub { font-size: 0.95rem; color: rgba(250,246,239,0.55); line-height: 1.7; max-width: 360px; margin-bottom: 2.5rem; }
+  .hero-ctas { display: flex; gap: 1rem; }
+  .btn-primary { background: var(--gold); color: white; border: none; padding: 12px 28px; border-radius: 999px; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans'; font-weight: 500; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-1px); }
+  .btn-ghost { background: none; color: var(--cream); border: 1px solid rgba(250,246,239,0.25); padding: 12px 28px; border-radius: 999px; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans'; font-weight: 400; transition: border-color 0.2s; }
+  .btn-ghost:hover { border-color: rgba(250,246,239,0.6); }
+  .hero-right { background: var(--warm); display: flex; align-items: center; justify-content: center; position: relative; padding: 3rem; }
+  .hero-product-card { background: white; border-radius: 24px; padding: 2rem; width: 260px; box-shadow: 0 8px 40px rgba(26,18,8,0.12); position: relative; }
+  .hero-img { width: 100%; height: 280px; background: linear-gradient(145deg, #e8cfc4 0%, #d4b896 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 5rem; margin-bottom: 1rem; }
+  .hero-product-name { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 4px; }
+  .hero-product-price { color: var(--gold-dark); font-weight: 500; font-size: 0.9rem; }
+  .hero-badge { position: absolute; top: -12px; right: 20px; background: var(--gold); color: white; border-radius: 999px; padding: 4px 14px; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .floating-tag { position: absolute; background: white; border-radius: 12px; padding: 8px 14px; font-size: 0.75rem; box-shadow: 0 4px 16px rgba(26,18,8,0.1); display: flex; align-items: center; gap: 6px; }
+  .ft1 { bottom: 60px; left: 20px; }
+  .ft2 { top: 80px; right: 10px; }
+  .ft-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* MOOD ENGINE — THE UNIQUE FEATURE */
+  .mood-section { padding: 5rem 2rem; text-align: center; background: var(--ink); }
+  .section-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: block; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--cream); margin-bottom: 1rem; }
+  .section-sub { color: rgba(250,246,239,0.5); font-size: 0.95rem; max-width: 480px; margin: 0 auto 3rem; line-height: 1.7; }
+  .mood-grid { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 3rem; }
+  .mood-chip { padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(250,246,239,0.15); color: rgba(250,246,239,0.7); font-size: 0.85rem; cursor: pointer; transition: all 0.25s; background: none; font-family: 'DM Sans'; }
+  .mood-chip:hover, .mood-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .mood-chip.active { font-weight: 500; }
+  .mood-result { display: none; background: var(--charcoal); border-radius: 20px; padding: 2rem; max-width: 800px; margin: 0 auto; text-align: left; }
+  .mood-result.visible { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .mood-result-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .mood-result-emoji { font-size: 2rem; }
+  .mood-result-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--cream); }
+  .mood-result-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .mood-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .mood-product { background: var(--ink); border-radius: 16px; padding: 1rem; text-align: center; border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+  .mood-product:hover { transform: translateY(-3px); border-color: var(--gold-dark); }
+  .mood-product-img { height: 100px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .mood-product-name { font-size: 0.82rem; color: var(--cream); font-family: 'Playfair Display', serif; margin-bottom: 4px; }
+  .mood-product-price { font-size: 0.75rem; color: var(--gold); }
+
+  /* PRODUCTS GRID */
+  .products-section { padding: 5rem 2rem; }
+  .products-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .products-header-left .section-title { color: var(--ink); text-align: left; }
+  .filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .filter-btn { padding: 7px 18px; border-radius: 999px; border: 1px solid var(--warm); background: none; font-size: 0.8rem; cursor: pointer; font-family: 'DM Sans'; color: var(--muted); transition: all 0.2s; }
+  .filter-btn:hover, .filter-btn.active { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+  .product-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid var(--warm); transition: transform 0.25s, box-shadow 0.25s; cursor: pointer; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,18,8,0.1); }
+  .product-img { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; }
+  .product-wishlist { position: absolute; top: 12px; right: 12px; background: white; border: none; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.15s; }
+  .product-wishlist:hover { transform: scale(1.15); }
+  .product-info { padding: 1rem 1.2rem 1.2rem; }
+  .product-category { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 6px; color: var(--ink); }
+  .product-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-weight: 500; font-size: 0.95rem; color: var(--gold-dark); }
+  .product-rating { font-size: 0.75rem; color: var(--muted); }
+  .add-to-cart { background: var(--ink); color: var(--cream); border: none; border-radius: 999px; padding: 8px 16px; font-size: 0.75rem; cursor: pointer; font-family: 'DM Sans'; font-weight: 500; transition: background 0.2s; }
+  .add-to-cart:hover { background: var(--charcoal); }
+
+  /* STYLE QUIZ — UNIQUE FEATURE 2 */
+  .quiz-section { background: var(--blush); padding: 5rem 2rem; }
+  .quiz-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .quiz-inner .section-title { color: var(--ink); }
+  .quiz-card { background: white; border-radius: 24px; padding: 2.5rem; margin-top: 2rem; }
+  .quiz-question { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 1.5rem; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .quiz-option { border: 1px solid var(--warm); border-radius: 12px; padding: 1rem; text-align: left; cursor: pointer; background: none; font-family: 'DM Sans'; transition: all 0.2s; }
+  .quiz-option:hover { border-color: var(--gold); background: #faf6ef; }
+  .quiz-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .quiz-option-icon { font-size: 1.5rem; margin-bottom: 4px; display: block; }
+  .quiz-option-label { font-size: 0.85rem; font-weight: 500; color: var(--ink); display: block; }
+  .quiz-option-desc { font-size: 0.75rem; color: var(--muted); display: block; margin-top: 2px; }
+  .quiz-progress { display: flex; gap: 4px; justify-content: center; margin-bottom: 1.5rem; }
+  .quiz-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); transition: background 0.2s; }
+  .quiz-dot.done { background: var(--gold); }
+  .quiz-result { display: none; }
+  .quiz-result.visible { display: block; animation: fadeIn 0.4s ease; }
+  .persona-card { background: var(--ink); border-radius: 20px; padding: 2rem; color: var(--cream); text-align: center; }
+  .persona-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .persona-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .persona-desc { font-size: 0.88rem; color: rgba(250,246,239,0.6); line-height: 1.7; margin-bottom: 1.5rem; }
+  .persona-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+  .persona-tag { border: 1px solid var(--gold-dark); color: var(--gold); border-radius: 999px; padding: 4px 12px; font-size: 0.75rem; }
+
+  /* CART SIDEBAR */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(26,18,8,0.4); z-index: 200; display: none; }
+  .cart-overlay.open { display: block; }
+  .cart-sidebar { position: fixed; top: 0; right: -400px; width: 380px; height: 100vh; background: var(--cream); z-index: 201; transition: right 0.35s cubic-bezier(0.4,0,0.2,1); padding: 2rem; display: flex; flex-direction: column; overflow-y: auto; }
+  .cart-sidebar.open { right: 0; }
+  .cart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+  .cart-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+  .cart-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+  .cart-items { flex: 1; }
+  .cart-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--warm); }
+  .cart-item-img { width: 72px; height: 72px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: 'Playfair Display', serif; font-size: 0.9rem; margin-bottom: 4px; }
+  .cart-item-price { font-size: 0.85rem; color: var(--gold-dark); font-weight: 500; }
+  .cart-item-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.8rem; margin-top: 4px; display: block; }
+  .cart-footer { border-top: 1px solid var(--warm); padding-top: 1.5rem; margin-top: auto; }
+  .cart-total { display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 1rem; }
+  .cart-total-label { color: var(--muted); }
+  .cart-total-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+  .btn-checkout { width: 100%; padding: 14px; background: var(--ink); color: var(--cream); border: none; border-radius: 999px; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans'; font-weight: 500; transition: background 0.2s; }
+  .btn-checkout:hover { background: var(--charcoal); }
+  .cart-empty { text-align: center; padding: 3rem 0; color: var(--muted); }
+  .cart-empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--ink); color: var(--cream); padding: 12px 24px; border-radius: 999px; font-size: 0.85rem; z-index: 300; transition: transform 0.3s ease; pointer-events: none; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* FOOTER */
+  footer { background: var(--charcoal); color: rgba(250,246,239,0.5); padding: 3rem 2rem; text-align: center; }
+  footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--cream); letter-spacing: 0.15em; margin-bottom: 0.5rem; }
+  footer p { font-size: 0.8rem; }
+
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .mood-products { grid-template-columns: 1fr 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .cart-sidebar { width: 100%; right: -100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AURA</div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#mood">Mood Engine</a></li>
+    <li><a href="#quiz">Style Quiz</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="mood-toggle-btn" onclick="document.getElementById('mood').scrollIntoView({behavior:'smooth'})">✦ Mood Shop</button>
+    <button class="nav-btn" onclick="openCart()">🛍️ <span class="cart-badge" id="cart-badge">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">✦ New Season 2025</span>
+    <h1 class="hero-title">Dress how you <em>feel</em>, not just how you look.</h1>
+    <p class="hero-sub">AURA is the first fashion store powered by your mood. Tell us how you feel — we'll find your perfect look.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('mood').scrollIntoView({behavior:'smooth'})">Find My Mood</button>
+      <button class="btn-ghost" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Browse All</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="position:relative;">
+      <div class="hero-product-card">
+        <div class="hero-badge">Bestseller</div>
+        <div class="hero-img">👗</div>
+        <div class="hero-product-name">Velvet Evening Drape</div>
+        <div class="hero-product-price">₹4,299</div>
+      </div>
+      <div class="floating-tag ft1"><div class="ft-dot" style="background:#c9a84c;"></div><span style="font-size:0.75rem; color:#3a3630;">Mood: Confident</span></div>
+      <div class="floating-tag ft2"><div class="ft-dot" style="background:#8a9e8a;"></div><span style="font-size:0.75rem; color:#3a3630;">4.9 ★ 218 reviews</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOOD ENGINE — THE UNIQUE FEATURE -->
+<section class="mood-section" id="mood">
+  <span class="section-tag">✦ Unique Feature</span>
+  <h2 class="section-title">The Mood Engine</h2>
+  <p class="section-sub">How are you feeling today? Pick your mood and we'll instantly curate an outfit collection just for you.</p>
+  <div class="mood-grid">
+    <button class="mood-chip" onclick="selectMood('confident','💼','Confident & Powerful','The Boardroom Queen','Classic Black Blazer:👔:₹3,499,Tailored Trousers:👖:₹2,299,Silk Blouse:👚:₹1,899')">💼 Confident</button>
+    <button class="mood-chip" onclick="selectMood('romantic','🌸','Romantic & Dreamy','The Soft Hour','Floral Maxi Dress:👗:₹2,799,Lace Cardigan:🧣:₹1,599,Pastel Scarf:🌸:₹699')">🌸 Romantic</button>
+    <button class="mood-chip" onclick="selectMood('free','🌊','Free & Adventurous','The Wild Spirit','Linen Co-ord Set:🌿:₹2,199,Wide-Leg Jeans:👖:₹1,899,Breezy Crop Top:👕:₹999')">🌊 Free</button>
+    <button class="mood-chip" onclick="selectMood('edgy','⚡','Bold & Edgy','The Street Rebel','Leather Jacket:🧥:₹5,499,Ripped Denim:👖:₹1,699,Chain Tee:👕:₹1,199')">⚡ Edgy</button>
+    <button class="mood-chip" onclick="selectMood('cozy','☕','Cozy & Relaxed','The Sunday Edit','Oversized Knit:🧶:₹2,099,Jogger Set:👚:₹1,399,Plush Hoodie:🧣:₹1,799')">☕ Cozy</button>
+    <button class="mood-chip" onclick="selectMood('festive','✨','Festive & Bright','The Celebration Look','Embroidered Kurta:👗:₹3,199,Palazzo Set:🌺:₹2,499,Embellished Dupatta:✨:₹999')">✨ Festive</button>
+  </div>
+  <div class="mood-result" id="mood-result">
+    <div class="mood-result-header">
+      <div class="mood-result-emoji" id="mr-emoji"></div>
+      <div>
+        <div class="mood-result-title" id="mr-title"></div>
+        <div class="mood-result-sub" id="mr-sub"></div>
+      </div>
+    </div>
+    <div class="mood-products" id="mr-products"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="shop">
+  <div class="products-header">
+    <div class="products-header-left">
+      <span class="section-tag" style="color:var(--gold);">✦ Our Collection</span>
+      <h2 class="section-title" style="font-size:2rem;">New Arrivals</h2>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('dress', this)">Dresses</button>
+      <button class="filter-btn" onclick="filterProducts('top', this)">Tops</button>
+      <button class="filter-btn" onclick="filterProducts('bottom', this)">Bottoms</button>
+      <button class="filter-btn" onclick="filterProducts('outer', this)">Outerwear</button>
+    </div>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- STYLE QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <span class="section-tag" style="color:var(--gold-dark);">✦ Discover Yourself</span>
+    <h2 class="section-title" style="font-size:2rem;">What's Your Style Persona?</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0.5rem;">Answer 3 quick questions and we'll reveal your fashion identity.</p>
+    <div class="quiz-card" id="quiz-card">
+      <div class="quiz-progress" id="quiz-progress"></div>
+      <div id="quiz-questions-view">
+        <p class="quiz-question" id="quiz-q"></p>
+        <div class="quiz-options" id="quiz-opts"></div>
+        <button class="btn-primary" onclick="nextQuestion()" id="quiz-next" style="display:none;">Next →</button>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <div class="persona-card" id="persona-card"></div>
+        <button class="btn-primary" style="margin-top:1.5rem; width:100%;" onclick="restartQuiz()">Take Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2 class="cart-title">Your Bag</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total-price">₹0</span>
+    </div>
+    <button class="btn-checkout">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="footer-logo">AURA</div>
+  <p style="margin-top:0.5rem;">Fashion Powered by Feeling · © 2025 AURA</p>
+</footer>
+
+<script>
+const PRODUCTS = [
+  {id:1,name:'Velvet Evening Drape',category:'dress',emoji:'👗',price:4299,rating:'4.9',bg:'#f0e0d0',mood:'romantic'},
+  {id:2,name:'Classic Black Blazer',category:'outer',emoji:'🧥',price:3499,rating:'4.8',bg:'#ddd8d0',mood:'confident'},
+  {id:3,name:'Linen Co-ord Set',category:'top',emoji:'🌿',price:2199,rating:'4.7',bg:'#dde8dd',mood:'free'},
+  {id:4,name:'Floral Maxi Dress',category:'dress',emoji:'🌸',price:2799,rating:'4.9',bg:'#f0dde0',mood:'romantic'},
+  {id:5,name:'Ripped Denim',category:'bottom',emoji:'👖',price:1699,rating:'4.6',bg:'#d8e0ea',mood:'edgy'},
+  {id:6,name:'Embroidered Kurta',category:'dress',emoji:'✨',price:3199,rating:'4.8',bg:'#ede0d0',mood:'festive'},
+  {id:7,name:'Plush Oversized Hoodie',category:'outer',emoji:'🧶',price:2099,rating:'4.7',bg:'#e0ddf0',mood:'cozy'},
+  {id:8,name:'Silk Wrap Blouse',category:'top',emoji:'👚',price:1899,rating:'4.5',bg:'#f0e8d5',mood:'confident'},
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img" style="background:${p.bg};">
+        ${p.emoji}
+        <button class="product-wishlist" title="Wishlist">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-bottom">
+          <div>
+            <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+            <div class="product-rating">★ ${p.rating}</div>
+          </div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})">Add +</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; } else { cart.push({...p, qty: 1}); }
+  updateCartBadge();
+  showToast(`${p.emoji} ${p.name} added to bag`);
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartBadge();
+  renderCart();
+}
+
+function updateCartBadge() {
+  document.getElementById('cart-badge').textContent = cart.reduce((s,i)=>s+i.qty,0);
+}
+
+function renderCart() {
+  const el = document.getElementById('cart-items');
+  const footer = document.getElementById('cart-footer');
+  if (!cart.length) {
+    el.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><p>Your bag is empty.<br>Find your mood and start shopping!</p></div>';
+    footer.style.display = 'none';
+    return;
+  }
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img" style="background:${item.bg};">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')} × ${item.qty}</div>
+        <button class="cart-item-remove" onclick="removeFromCart(${item.id})">Remove</button>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  document.getElementById('cart-total-price').textContent = '₹' + total.toLocaleString('en-IN');
+  footer.style.display = 'block';
+}
+
+function openCart() { document.getElementById('cart-overlay').classList.add('open'); document.getElementById('cart-sidebar').classList.add('open'); renderCart(); }
+function closeCart() { document.getElementById('cart-overlay').classList.remove('open'); document.getElementById('cart-sidebar').classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// MOOD ENGINE
+function selectMood(key, emoji, title, sub, productsStr) {
+  document.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const prods = productsStr.split(',').map(s => { const [name,em,price] = s.split(':'); return {name,em,price}; });
+  const colors = {'confident':'#ddd8d0','romantic':'#f0dde0','free':'#dde8dd','edgy':'#2a2520','cozy':'#e0ddf0','festive':'#ede0d0'};
+  document.getElementById('mr-emoji').textContent = emoji;
+  document.getElementById('mr-title').textContent = title;
+  document.getElementById('mr-sub').textContent = sub;
+  document.getElementById('mr-products').innerHTML = prods.map(p => `
+    <div class="mood-product" onclick="showToast('${p.em} Added to bag!')">
+      <div class="mood-product-img" style="background:${colors[key]||'#333'};">${p.em}</div>
+      <div class="mood-product-name">${p.name}</div>
+      <div class="mood-product-price">${p.price}</div>
+    </div>
+  `).join('');
+  const mr = document.getElementById('mood-result');
+  mr.classList.remove('visible');
+  void mr.offsetWidth;
+  mr.classList.add('visible');
+}
+
+// STYLE QUIZ
+const QUESTIONS = [
+  { q: "It's Saturday morning. What are you doing?", opts: [
+    {icon:'☕',label:'Home & Coffee',desc:'Cozy recharging day',val:'cozy'},
+    {icon:'🎨',label:'Art & Music',desc:'Creative exploration',val:'creative'},
+    {icon:'🏃',label:'Run & Gym',desc:'Active lifestyle',val:'active'},
+    {icon:'🛍️',label:'Shopping & Cafés',desc:'Out & about',val:'social'},
+  ]},
+  { q: "Your go-to colour in your wardrobe?", opts: [
+    {icon:'🖤',label:'Blacks & Greys',desc:'Timeless and sharp',val:'mono'},
+    {icon:'🌸',label:'Blush & Pastels',desc:'Soft and dreamy',val:'soft'},
+    {icon:'🌈',label:'Bold & Bright',desc:'Pop of colour',val:'bold'},
+    {icon:'🌿',label:'Earthy Tones',desc:'Natural and grounded',val:'earth'},
+  ]},
+  { q: "The one thing you never leave home without?", opts: [
+    {icon:'👜',label:'A great bag',desc:'Style is everything',val:'style'},
+    {icon:'🎧',label:'Headphones',desc:'Music is my world',val:'indie'},
+    {icon:'📖',label:'A book',desc:'Thoughtful soul',val:'creative'},
+    {icon:'💄',label:'Lipstick',desc:'Confidence booster',val:'social'},
+  ]},
+];
+
+const PERSONAS = {
+  default: {icon:'🌟', title:'The Effortless Icon', desc:'You have an innate sense of style — relaxed yet polished. You make everyday fashion look intentional.', tags:['Quiet Luxury','Effortless Chic','Timeless Basics']},
+  cozy: {icon:'🧸', title:'The Comfort Queen', desc:'Style meets comfort in your world. You prove that looking good should never come at the cost of feeling at ease.', tags:['Cozy Chic','Lounge Luxe','Soft Life']},
+  creative: {icon:'🎨', title:'The Avant-Garde Artist', desc:'Fashion is your canvas. You mix textures, colours and silhouettes in ways others wouldn\'t dare.', tags:['Eclectic','Artistic','Statement Dressing']},
+  social: {icon:'✨', title:'The Social Butterfly', desc:'You dress to be remembered. Bold, bright, and always a step ahead of the trend curve.', tags:['Bold Glamour','Trendsetter','Party Ready']},
+  active: {icon:'⚡', title:'The Dynamic Dreamer', desc:'You need fashion that keeps up with your pace. Athleisure, structure, and versatility define your wardrobe.', tags:['Sporty Chic','Utility Glam','On-The-Go']},
+};
+
+let quizStep = 0; let answers = [];
+function initQuiz() {
+  quizStep = 0; answers = [];
+  document.getElementById('quiz-result').classList.remove('visible');
+  document.getElementById('quiz-questions-view').style.display = '';
+  renderQuizStep();
+}
+function renderQuizStep() {
+  const q = QUESTIONS[quizStep];
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-opts').innerHTML = q.opts.map((o,i) => `
+    <button class="quiz-option" onclick="selectOption(this,'${o.val}')">
+      <span class="quiz-option-icon">${o.icon}</span>
+      <span class="quiz-option-label">${o.label}</span>
+      <span class="quiz-option-desc">${o.desc}</span>
+    </button>
+  `).join('');
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = QUESTIONS.map((_,i) => `<div class="quiz-dot${i<quizStep?' done':''}"></div>`).join('');
+  document.getElementById('quiz-next').style.display = 'none';
+}
+function selectOption(el, val) {
+  document.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  el.dataset.val = val;
+  document.getElementById('quiz-next').style.display = 'inline-block';
+  window._selectedVal = val;
+}
+function nextQuestion() {
+  answers.push(window._selectedVal);
+  quizStep++;
+  if (quizStep >= QUESTIONS.length) { showPersona(); }
+  else { renderQuizStep(); }
+}
+function showPersona() {
+  const counts = {};
+  answers.forEach(v => { counts[v] = (counts[v]||0)+1; });
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+  const persona = PERSONAS[top] || PERSONAS.default;
+  document.getElementById('quiz-questions-view').style.display = 'none';
+  const res = document.getElementById('quiz-result');
+  document.getElementById('persona-card').innerHTML = `
+    <div class="persona-icon">${persona.icon}</div>
+    <div class="persona-title">${persona.title}</div>
+    <div class="persona-desc">${persona.desc}</div>
+    <div class="persona-tags">${persona.tags.map(t=>`<span class="persona-tag">${t}</span>`).join('')}</div>
+  `;
+  res.classList.add('visible');
+}
+function restartQuiz() { initQuiz(); }
+
+renderProducts();
+initQuiz();
+renderCart();
+</script>
+</body>
+</html>
